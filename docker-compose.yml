@@ -1,0 +1,31 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # 演示模式：无 key 走 Mock（离线确定性）；要真实模型改这三行
+      - LLM_PROVIDER=auto
+      - LLM_API_KEY=${LLM_API_KEY:-}
+      - LLM_BASE_URL=${LLM_BASE_URL:-https://api.deepseek.com/v1}
+      # 开启 trace 落盘（容器内目录挂出来）
+      - TRACE_DIR=/app/traces
+    volumes:
+      - traces:/app/traces
+
+  # 想练 Postgres 时执行：docker compose --profile db up -d
+  db:
+    image: postgres:16-alpine
+    profiles: ["db"]
+    environment:
+      POSTGRES_USER: mfg
+      POSTGRES_PASSWORD: mfg
+      POSTGRES_DB: mfg
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  traces:
+  pgdata:

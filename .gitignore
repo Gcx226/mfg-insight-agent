@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+*.db
+.env
+traces/
+evals/report.md
+# 真实模型评测报告是证据，要进版本库
+!evals/report_real_*.md
